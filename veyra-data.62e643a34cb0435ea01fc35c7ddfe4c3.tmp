@@ -1,0 +1,242 @@
+{
+    "users":  [
+                  {
+                      "id":  "18dcb26bb8fc4b858fc74d7384788912",
+                      "passwordSalt":  "ECx1iBgkZN/f9NHt0wDplA==",
+                      "passwordHash":  "H54Xns831uFCRzEK4v6zeNMMs4dWzgI34owRHMaWSOI=",
+                      "profile":  {
+                                      "fullName":  "Test User One",
+                                      "hotelName":  "Test Hotel One",
+                                      "email":  "first-289d3a5e@example.test",
+                                      "createdAt":  "2026-11-27T05:28:47.2621399Z"
+                                  },
+                      "data":  {
+                                   "rooms":  [
+                                                 {
+                                                     "id":  "1c5215aa69ad43b5a310748961471d8f",
+                                                     "number":  "101",
+                                                     "type":  "Deluxe King",
+                                                     "rate":  185,
+                                                     "status":  "Available"
+                                                 },
+                                                 {
+                                                     "id":  "cd9e199623d3431ba3d92fa4a3b56eac",
+                                                     "number":  "102",
+                                                     "type":  "Garden Suite",
+                                                     "rate":  245,
+                                                     "status":  "Occupied"
+                                                 },
+                                                 {
+                                                     "id":  "722710d52ebc4e92a5e243703d311a88",
+                                                     "number":  "103",
+                                                     "type":  "Ocean View",
+                                                     "rate":  310,
+                                                     "status":  "Available"
+                                                 },
+                                                 {
+                                                     "id":  "1c0a3ef4d71440c89e1abadd1b506d2e",
+                                                     "number":  "104",
+                                                     "type":  "Classic Twin",
+                                                     "rate":  165,
+                                                     "status":  "Cleaning"
+                                                 },
+                                                 {
+                                                     "id":  "0e210c30c049487b9bbae3981b11a3af",
+                                                     "number":  "201",
+                                                     "type":  "Penthouse Suite",
+                                                     "rate":  520,
+                                                     "status":  "Available"
+                                                 },
+                                                 {
+                                                     "id":  "3506d73cbe9445c3b21a2d5f8bbda204",
+                                                     "number":  "202",
+                                                     "type":  "Deluxe King",
+                                                     "rate":  195,
+                                                     "status":  "Maintenance"
+                                                 },
+                                                 {
+                                                     "id":  "5b4517447dd74da8833b22b97dd87fc9",
+                                                     "number":  "203",
+                                                     "type":  "Garden Suite",
+                                                     "rate":  265,
+                                                     "status":  "Occupied"
+                                                 },
+                                                 {
+                                                     "id":  "fa8f146c885d4b1f8f4d03c5063d4071",
+                                                     "number":  "204",
+                                                     "type":  "Ocean View",
+                                                     "rate":  325,
+                                                     "status":  "Available"
+                                                 }
+                                             ],
+                                   "reservations":  [
+                                                        {
+                                                            "id":  "c1df5214b93341dbb69c79607daff972",
+                                                            "guestId":  "133ec30f1b4f410c9a5eac21ba532418",
+                                                            "guestName":  "Sofia Chen",
+                                                            "guestEmail":  "sofia.chen@example.com",
+                                                            "roomId":  "1c5215aa69ad43b5a310748961471d8f",
+                                                            "roomNumber":  "101",
+                                                            "roomType":  "Deluxe King",
+                                                            "checkIn":  "2026-11-27",
+                                                            "checkOut":  "2026-11-29",
+                                                            "total":  370,
+                                                            "status":  "Checked in",
+                                                            "createdAt":  "2026-11-27T05:28:47.2948127Z"
+                                                        },
+                                                        {
+                                                            "id":  "3990472ee1ac4dcdbba830f61e2d2fb8",
+                                                            "guestId":  "475182d796db4e3393fedafecfb59c56",
+                                                            "guestName":  "Oliver Bennett",
+                                                            "guestEmail":  "oliver.b@example.com",
+                                                            "roomId":  "cd9e199623d3431ba3d92fa4a3b56eac",
+                                                            "roomNumber":  "102",
+                                                            "roomType":  "Garden Suite",
+                                                            "checkIn":  "2026-11-27",
+                                                            "checkOut":  "2026-12-01",
+                                                            "total":  980,
+                                                            "status":  "Confirmed",
+                                                            "createdAt":  "2026-11-27T05:28:47.2948127Z"
+                                                        },
+                                                        {
+                                                            "id":  "a88ce32696c542279febcfb9910d7489",
+                                                            "guestId":  "9186f4c6436c4a73ba01855e4e99f0d0",
+                                                            "guestName":  "Amara Okafor",
+                                                            "guestEmail":  "amara.okafor@example.com",
+                                                            "roomId":  "722710d52ebc4e92a5e243703d311a88",
+                                                            "roomNumber":  "103",
+                                                            "roomType":  "Ocean View",
+                                                            "checkIn":  "2026-11-28",
+                                                            "checkOut":  "2026-12-01",
+                                                            "total":  930,
+                                                            "status":  "Confirmed",
+                                                            "createdAt":  "2026-11-27T05:28:47.2948127Z"
+                                                        },
+                                                        {
+                                                            "id":  "8e4fc43b731e48ff9d68dbfca09a12a2",
+                                                            "guestId":  "5ca148311c5a4062b587d1c65296e07e",
+                                                            "guestName":  "Leo Martin",
+                                                            "guestEmail":  "leo.martin@example.com",
+                                                            "roomId":  "1c0a3ef4d71440c89e1abadd1b506d2e",
+                                                            "roomNumber":  "104",
+                                                            "roomType":  "Classic Twin",
+                                                            "checkIn":  "2026-11-29",
+                                                            "checkOut":  "2026-12-02",
+                                                            "total":  495,
+                                                            "status":  "Pending",
+                                                            "createdAt":  "2026-11-27T05:28:47.2948127Z"
+                                                        },
+                                                        {
+                                                            "id":  "ab5e66164ec74bffb775b97be731cce2",
+                                                            "guestId":  "e68c72c026964f708ada0d2ec0e21821",
+                                                            "guestName":  "Mina Patel",
+                                                            "guestEmail":  "mina.patel@example.com",
+                                                            "roomId":  "0e210c30c049487b9bbae3981b11a3af",
+                                                            "roomNumber":  "201",
+                                                            "roomType":  "Penthouse Suite",
+                                                            "checkIn":  "2026-11-30",
+                                                            "checkOut":  "2026-12-02",
+                                                            "total":  1040,
+                                                            "status":  "Confirmed",
+                                                            "createdAt":  "2026-11-27T05:28:47.2948127Z"
+                                                        },
+                                                        {
+                                                            "id":  "a9ff857505e54e6eabd6fc4950b2e446",
+                                                            "guestId":  "133ec30f1b4f410c9a5eac21ba532418",
+                                                            "guestName":  "Sofia Chen",
+                                                            "guestEmail":  "sofia.chen@example.com",
+                                                            "roomId":  "3506d73cbe9445c3b21a2d5f8bbda204",
+                                                            "roomNumber":  "202",
+                                                            "roomType":  "Deluxe King",
+                                                            "checkIn":  "2026-11-25",
+                                                            "checkOut":  "2026-11-27",
+                                                            "total":  390,
+                                                            "status":  "Checked out",
+                                                            "createdAt":  "2026-11-27T05:28:47.2948127Z"
+                                                        },
+                                                        {
+                                                            "id":  "0b89566c1d094752b30dfe973540517f",
+                                                            "guestId":  "9186f4c6436c4a73ba01855e4e99f0d0",
+                                                            "guestName":  "Amara Okafor",
+                                                            "guestEmail":  "amara.okafor@example.com",
+                                                            "roomId":  "5b4517447dd74da8833b22b97dd87fc9",
+                                                            "roomNumber":  "203",
+                                                            "roomType":  "Garden Suite",
+                                                            "checkIn":  "2026-11-30",
+                                                            "checkOut":  "2026-12-03",
+                                                            "total":  795,
+                                                            "status":  "Confirmed",
+                                                            "createdAt":  "2026-11-27T05:28:47.2961444Z"
+                                                        }
+                                                    ],
+                                   "guests":  [
+                                                  {
+                                                      "id":  "133ec30f1b4f410c9a5eac21ba532418",
+                                                      "name":  "Sofia Chen",
+                                                      "email":  "sofia.chen@example.com",
+                                                      "country":  "United States",
+                                                      "stays":  3
+                                                  },
+                                                  {
+                                                      "id":  "475182d796db4e3393fedafecfb59c56",
+                                                      "name":  "Oliver Bennett",
+                                                      "email":  "oliver.b@example.com",
+                                                      "country":  "United Kingdom",
+                                                      "stays":  2
+                                                  },
+                                                  {
+                                                      "id":  "9186f4c6436c4a73ba01855e4e99f0d0",
+                                                      "name":  "Amara Okafor",
+                                                      "email":  "amara.okafor@example.com",
+                                                      "country":  "Nigeria",
+                                                      "stays":  5
+                                                  },
+                                                  {
+                                                      "id":  "5ca148311c5a4062b587d1c65296e07e",
+                                                      "name":  "Leo Martin",
+                                                      "email":  "leo.martin@example.com",
+                                                      "country":  "France",
+                                                      "stays":  1
+                                                  },
+                                                  {
+                                                      "id":  "e68c72c026964f708ada0d2ec0e21821",
+                                                      "name":  "Mina Patel",
+                                                      "email":  "mina.patel@example.com",
+                                                      "country":  "India",
+                                                      "stays":  4
+                                                  }
+                                              ],
+                                   "team":  [
+                                                {
+                                                    "id":  "37592274164a45dd82007b473b400465",
+                                                    "name":  "Elena Reyes",
+                                                    "role":  "General Manager",
+                                                    "email":  "elena@veyra.example",
+                                                    "initials":  "ER"
+                                                },
+                                                {
+                                                    "id":  "b5283b0ae36d43a6b4294ee5f44ed56b",
+                                                    "name":  "Marcus Hill",
+                                                    "role":  "Front Desk",
+                                                    "email":  "marcus@veyra.example",
+                                                    "initials":  "MH"
+                                                },
+                                                {
+                                                    "id":  "e78d9d53345d4876a6714ae6904aa771",
+                                                    "name":  "Priya Sharma",
+                                                    "role":  "Housekeeping",
+                                                    "email":  "priya@veyra.example",
+                                                    "initials":  "PS"
+                                                },
+                                                {
+                                                    "id":  "3ca01b227c2c4a9bae1a36cdc84d3dc9",
+                                                    "name":  "Noah Kim",
+                                                    "role":  "Concierge",
+                                                    "email":  "noah@veyra.example",
+                                                    "initials":  "NK"
+                                                }
+                                            ]
+                               }
+                  }
+              ]
+}

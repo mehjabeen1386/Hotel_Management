@@ -1,0 +1,259 @@
+{
+    "users":  [
+                  {
+                      "id":  "093ec320e6ed46fc849afe1a96be4ca8",
+                      "passwordSalt":  "iBZJqGvJxrZq5uyUHqzd0w==",
+                      "passwordHash":  "6CNTQbHUyb9x/pY/4UDgu+BRW82tjKWD+xqkA4v6MxU=",
+                      "profile":  {
+                                      "fullName":  "demo",
+                                      "hotelName":  "demohotel",
+                                      "email":  "demo123@gmail.com",
+                                      "createdAt":  "2026-11-27T06:16:21.0933585Z",
+                                      "currency":  "INR",
+                                      "currencyMode":  "convert",
+                                      "sidebarColor":  "#1d173a",
+                                      "themeColor":  "#223a17"
+                                  },
+                      "data":  {
+                                   "rooms":  [
+                                                 {
+                                                     "id":  "206d7280fd5f4415b0f012e736fd1eca",
+                                                     "number":  "602",
+                                                     "type":  "Deluxe King",
+                                                     "rate":  13123.9,
+                                                     "status":  "Occupied"
+                                                 },
+                                                 {
+                                                     "id":  "8b84708627f240f794a9cbb7c29d5540",
+                                                     "number":  "786",
+                                                     "type":  "Ocean View",
+                                                     "rate":  7874.34,
+                                                     "status":  "Available"
+                                                 },
+                                                 {
+                                                     "id":  "d9424185e6814703b2b4be6f4574a37d",
+                                                     "number":  "313",
+                                                     "type":  "VVIR",
+                                                     "rate":  13123.9,
+                                                     "status":  "Cleaning"
+                                                 },
+                                                 {
+                                                     "id":  "e34f1a9bb6404daa851b826285e911a2",
+                                                     "number":  "123",
+                                                     "type":  "Garden Suite",
+                                                     "rate":  55546.02,
+                                                     "status":  "Available"
+                                                 }
+                                             ],
+                                   "reservations":  [
+                                                        {
+                                                            "id":  "fb8f229e3f034f258176a1944ac2aa58",
+                                                            "guestId":  "e03ffbfa422847f3940082d385d89ed9",
+                                                            "guestName":  "mehjabeen",
+                                                            "guestEmail":  "meh123@gmail.com",
+                                                            "roomId":  "206d7280fd5f4415b0f012e736fd1eca",
+                                                            "roomNumber":  "602",
+                                                            "roomType":  "Deluxe King",
+                                                            "checkIn":  "2026-11-27",
+                                                            "checkOut":  "2026-12-28",
+                                                            "total":  406840.9,
+                                                            "status":  "Checked in",
+                                                            "createdAt":  "2026-11-27T06:19:25.4822508Z"
+                                                        },
+                                                        {
+                                                            "id":  "6b7309a3f9974e3ca7611acd6e1dfce8",
+                                                            "guestId":  "e03ffbfa422847f3940082d385d89ed9",
+                                                            "guestName":  "yasmeen",
+                                                            "guestEmail":  "meh123@gmail.com",
+                                                            "roomId":  "8b84708627f240f794a9cbb7c29d5540",
+                                                            "roomNumber":  "786",
+                                                            "roomType":  "Ocean View",
+                                                            "checkIn":  "2026-11-27",
+                                                            "checkOut":  "2027-01-28",
+                                                            "total":  488209.08,
+                                                            "status":  "Confirmed",
+                                                            "createdAt":  "2026-11-27T06:20:22.4288214Z"
+                                                        },
+                                                        {
+                                                            "id":  "c911642eecb34699913c55866586779b",
+                                                            "guestId":  "1304a73a47134a6a8af53fbf45cfc6c9",
+                                                            "guestName":  "Sama",
+                                                            "guestEmail":  "sama@gmail.com",
+                                                            "roomId":  "206d7280fd5f4415b0f012e736fd1eca",
+                                                            "roomNumber":  "602",
+                                                            "roomType":  "Deluxe King",
+                                                            "checkIn":  "2027-01-20",
+                                                            "checkOut":  "2027-01-21",
+                                                            "total":  13123.9,
+                                                            "status":  "Checked in",
+                                                            "createdAt":  "2026-11-27T06:38:46.8151825Z"
+                                                        },
+                                                        {
+                                                            "id":  "cb43e9a2792a465b94308d6c65237ba5",
+                                                            "guestId":  "21188e88d3fa42558a23c17afb756eb6",
+                                                            "guestName":  "Nisa",
+                                                            "guestEmail":  "nisu@gmail.com",
+                                                            "roomId":  "d9424185e6814703b2b4be6f4574a37d",
+                                                            "roomNumber":  "313",
+                                                            "roomType":  "VVIR",
+                                                            "checkIn":  "2026-11-27",
+                                                            "checkOut":  "2026-11-28",
+                                                            "total":  13123.9,
+                                                            "status":  "Checked out",
+                                                            "createdAt":  "2026-11-27T07:02:52.4727480Z"
+                                                        },
+                                                        {
+                                                            "id":  "8a4d34c87d054a2caa0de95067f00613",
+                                                            "guestId":  "db6ac28accfa4834bc22aaba57ca1cd4",
+                                                            "guestName":  "faiza",
+                                                            "guestEmail":  "fajju@gmail.com",
+                                                            "roomId":  "d9424185e6814703b2b4be6f4574a37d",
+                                                            "roomNumber":  "313",
+                                                            "roomType":  "VVIR",
+                                                            "checkIn":  "2026-11-27",
+                                                            "checkOut":  "2026-12-25",
+                                                            "total":  367469.2,
+                                                            "status":  "Confirmed",
+                                                            "createdAt":  "2026-11-27T14:43:02.2940403Z"
+                                                        }
+                                                    ],
+                                   "guests":  [
+                                                  {
+                                                      "id":  "e03ffbfa422847f3940082d385d89ed9",
+                                                      "name":  "mehjabeen",
+                                                      "email":  "meh123@gmail.com",
+                                                      "country":  "",
+                                                      "stays":  0
+                                                  },
+                                                  {
+                                                      "id":  "1304a73a47134a6a8af53fbf45cfc6c9",
+                                                      "name":  "Sama",
+                                                      "email":  "sama@gmail.com",
+                                                      "country":  "",
+                                                      "stays":  0
+                                                  },
+                                                  {
+                                                      "id":  "21188e88d3fa42558a23c17afb756eb6",
+                                                      "name":  "Nisa",
+                                                      "email":  "nisu@gmail.com",
+                                                      "country":  "",
+                                                      "stays":  0
+                                                  },
+                                                  {
+                                                      "id":  "db6ac28accfa4834bc22aaba57ca1cd4",
+                                                      "name":  "faiza",
+                                                      "email":  "fajju@gmail.com",
+                                                      "country":  "",
+                                                      "stays":  0
+                                                  }
+                                              ],
+                                   "team":  [
+                                                {
+                                                    "id":  "9e454144f29f46ef9136dc498eb34c69",
+                                                    "name":  "Nawaz",
+                                                    "role":  "Manager",
+                                                    "email":  "nawaz@gmail.com",
+                                                    "initials":  "N"
+                                                },
+                                                {
+                                                    "id":  "2d1b2528247c46d8a8f96471db7eb1f2",
+                                                    "name":  "Imran",
+                                                    "role":  "Cook",
+                                                    "email":  "imran@gmail.com",
+                                                    "initials":  "I"
+                                                },
+                                                {
+                                                    "id":  "8d1e8c580a40496c92dc74c7d06db534",
+                                                    "name":  "noorahmad",
+                                                    "role":  "concierge",
+                                                    "email":  "noor@gmail.com",
+                                                    "initials":  "N"
+                                                },
+                                                {
+                                                    "id":  "889dd8996b5f4f0094c07ce0e34edd58",
+                                                    "name":  "Nadeem",
+                                                    "role":  "housekeeping",
+                                                    "email":  "nadeem@gmail.com",
+                                                    "initials":  "N"
+                                                },
+                                                {
+                                                    "id":  "73643686c563472dbe6a8062cce04fa6",
+                                                    "name":  "Nabeel",
+                                                    "role":  "General Manager",
+                                                    "email":  "nabbu@gmail.com",
+                                                    "initials":  "N"
+                                                }
+                                            ],
+                                   "trash":  [
+                                                 {
+                                                     "id":  "9eda4f3d1c5b4e7088f37ba180c46e2b",
+                                                     "type":  "room",
+                                                     "record":  {
+                                                                    "id":  "a4f41334437043e6a8096d2371256ced",
+                                                                    "number":  "123",
+                                                                    "type":  "Classic Twin",
+                                                                    "rate":  16599.96,
+                                                                    "status":  "Available"
+                                                                },
+                                                     "deletedAt":  "2026-11-27T07:02:10.0549130Z"
+                                                 }
+                                             ],
+                                   "photos":  [
+                                                  {
+                                                      "id":  "cc0aaa44e6b14c6da9049053afbb8aa0",
+                                                      "name":  "taj.jpg",
+                                                      "mimeType":  "image/jpeg",
+                                                      "createdAt":  "2026-11-27T07:00:38.4091876Z"
+                                                  },
+                                                  {
+                                                      "id":  "1e251ddcbc24454287d5a57bfc4b9f41",
+                                                      "name":  "w_image.jpg",
+                                                      "mimeType":  "image/jpeg",
+                                                      "createdAt":  "2026-11-27T07:01:07.8933461Z"
+                                                  },
+                                                  {
+                                                      "id":  "3c858caa7a9d4c9d829b31d4f1701e4e",
+                                                      "name":  "Screenshot_2026-09-25_100116-removebg-preview.jpg",
+                                                      "mimeType":  "image/jpeg",
+                                                      "createdAt":  "2026-11-27T07:01:27.6205214Z"
+                                                  }
+                                              ]
+                               }
+                  },
+                  {
+                      "id":  "d15a62d9314f4cb6ac6ac01085f5f990",
+                      "passwordSalt":  "KZA53A9rAG8gF5/rN6XEIQ==",
+                      "passwordHash":  "ONRm2KqggqPpGp4oCfZnQLSsEz7ZRgu6nf3UqjARnAE=",
+                      "profile":  {
+                                      "fullName":  "demo2",
+                                      "hotelName":  "2nddemohotel",
+                                      "email":  "d2@gmail.com",
+                                      "createdAt":  "2026-11-27T14:59:52.4614682Z",
+                                      "currency":  "USD",
+                                      "currencyMode":  "display-only",
+                                      "sidebarColor":  "#183c35",
+                                      "themeColor":  "#183c35"
+                                  },
+                      "data":  {
+                                   "rooms":  [
+
+                                             ],
+                                   "reservations":  [
+
+                                                    ],
+                                   "guests":  [
+
+                                              ],
+                                   "team":  [
+
+                                            ],
+                                   "trash":  [
+
+                                             ],
+                                   "photos":  [
+
+                                              ]
+                               }
+                  }
+              ]
+}
