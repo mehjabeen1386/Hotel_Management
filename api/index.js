@@ -241,7 +241,11 @@ async function updateLoginAttempt(sql, key) {
 
 async function handleApi(request, response, sql) {
   const method = request.method || "GET";
-  const pathname = new URL(request.url, "https://mehstay.invalid").pathname;
+  const url = new URL(request.url, "https://mehstay.invalid");
+  const rewrittenPath = url.searchParams.get("__route");
+  const pathname = rewrittenPath === null
+    ? url.pathname
+    : `/api/${rewrittenPath.replace(/^\/+/, "")}`;
   const body = ["POST", "PUT", "PATCH"].includes(method) ? parseBody(request) : {};
 
   if (method === "POST" && pathname === "/api/auth/register") {
