@@ -1,35 +1,3 @@
-<<<<<<< HEAD
-{
-  "functions": {
-    "api/*.js": {
-      "maxDuration": 30
-    }
-  },
-  "rewrites": [
-    { "source": "/dashboard", "destination": "/index.html" },
-    { "source": "/reservations", "destination": "/index.html" },
-    { "source": "/rooms", "destination": "/index.html" },
-    { "source": "/guests", "destination": "/index.html" },
-    { "source": "/team", "destination": "/index.html" },
-    { "source": "/reports", "destination": "/index.html" },
-    { "source": "/settings", "destination": "/index.html" },
-    { "source": "/trash", "destination": "/index.html" },
-    { "source": "/login", "destination": "/index.html" },
-    { "source": "/signup", "destination": "/index.html" }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "same-origin" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" }
-      ]
-    }
-  ]
-}
-=======
 {
   "functions": {
     "api/*.js": {
@@ -61,4 +29,3 @@
     }
   ]
 }
->>>>>>> e018db8 (modification1)
