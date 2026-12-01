@@ -40,5 +40,5 @@ To select another port, use `.\server.ps1 -Port 8766`. Stop the local server wit
 
 © 2026 Mehjabeen. All rights reserved.
 
-**MehStay** (Hotel Management System) is proprietary and shared strictly for viewing and portfolio/evaluation purposes. Copying, redistributing, modifying, or using any part of this code, design, or documentation without is prohibited.
+**MehStay** (Hotel Management System) is proprietary and shared strictly for viewing and portfolio/evaluation purposes. Copying, redistributing, modifying, or using any part of this code, design, or documentation is prohibited.
 
