@@ -32,7 +32,7 @@ The Windows PowerShell server is for local use. Vercel uses the Node.js API in `
 
 1. Import the GitHub repository into Vercel and select Node.js 22.
 2. Connect a PostgreSQL provider from the Vercel Marketplace; provide `DATABASE_URL` or `POSTGRES_URL`.
-3. Create and connect a **private** Vercel Blob store. Connect it to the project so Vercel supplies its Blob store ID and short-lived OIDC credentials.
+3. Create a **private** Vercel Blob store and connect it to this project's **Production** environment from the store's Projects tab. The connection supplies the Blob store ID and short-lived OIDC credentials required for photo uploads. After changing the connection, redeploy the project.
 4. Deploy and create a new hotel account.
 
 The production database and Blob store start empty. Existing local accounts, hotel records, and photos are not uploaded or included in Git.
