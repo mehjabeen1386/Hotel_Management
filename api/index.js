@@ -1,7 +1,7 @@
 import { pbkdf2Sync, randomBytes, timingSafeEqual, createHash, randomUUID } from "node:crypto";
 import { Readable } from "node:stream";
 import { neon } from "@neondatabase/serverless";
-import { del, get, put } from "@vercel/blob";
+import { del, put } from "@vercel/blob";
 
 const SESSION_COOKIE = "veyra_session";
 const SESSION_HOURS = 24;
@@ -25,6 +25,13 @@ function getSql() {
   const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL;
   if (!connectionString) throw new Error("The Vercel project needs a connected PostgreSQL database.");
   return neon(connectionString);
+}
+
+function requirePhotoStorage() {
+  const hasOidcCredentials = process.env.VERCEL_OIDC_TOKEN && process.env.BLOB_STORE_ID;
+  if (!hasOidcCredentials && !process.env.BLOB_READ_WRITE_TOKEN) {
+    throw new ApiError(503, "Hotel photo storage is not connected. Connect a public Vercel Blob store to this project's Production environment, then redeploy.");
+  }
 }
 
 async function initializeDatabase(sql) {
@@ -132,7 +139,7 @@ function safeAccountData(data) {
     photos: (data.photos || []).map(({ id, name, mimeType, createdAt }) => ({ id, name, mimeType, createdAt })),
     trash: (data.trash || []).map(item => {
       if (item.type !== "photo" || !item.record) return item;
-      const { pathname, ...record } = item.record;
+      const { pathname, url, ...record } = item.record;
       return { ...item, record };
     })
   };
@@ -535,8 +542,8 @@ async function handleApi(request, response, sql) {
   if (trashMatch && method === "DELETE") {
     const trashed = data.trash.find(item => item.id === trashMatch[1]);
     if (!trashed) throw new ApiError(404, "That recycle bin item was not found.");
-    if (trashed.type === "photo" && trashed.record.pathname) {
-      await del(trashed.record.pathname, { access: "private" });
+    if (trashed.type === "photo" && (trashed.record.url || trashed.record.pathname)) {
+      await del(trashed.record.url || trashed.record.pathname);
     }
     const updatedData = structuredClone(data);
     updatedData.trash = updatedData.trash.filter(item => item.id !== trashed.id);
@@ -559,19 +566,26 @@ async function handleApi(request, response, sql) {
         imageBytes[0] !== 0xff || imageBytes[1] !== 0xd8 || imageBytes[2] !== 0xff) {
       throw new ApiError(400, "Upload a JPEG photo smaller than 768 KB.");
     }
+    requirePhotoStorage();
     const id = newId();
-    const blob = await put(`photos/${account.id}/${id}.jpg`, imageBytes, {
-      access: "private",
-      contentType: "image/jpeg",
-      addRandomSuffix: false
-    });
-    const photo = { id, name, mimeType: "image/jpeg", createdAt: new Date().toISOString(), pathname: blob.pathname };
+    let blob;
+    try {
+      blob = await put(`photos/${account.id}/${id}.jpg`, imageBytes, {
+        access: "public",
+        contentType: "image/jpeg",
+        addRandomSuffix: false
+      });
+    } catch (error) {
+      console.error("MehStay photo storage upload failed:", error?.message || "Unexpected Vercel Blob error");
+      throw new ApiError(503, "Vercel could not store this photo. Check that this project is connected to a public Blob store for Production, then redeploy.");
+    }
+    const photo = { id, name, mimeType: "image/jpeg", createdAt: new Date().toISOString(), pathname: blob.pathname, url: blob.url };
     const updatedData = structuredClone(data);
     updatedData.photos.push(photo);
     try {
       await saveAccount(sql, account, profile, updatedData);
     } catch (error) {
-      await del(blob.pathname, { access: "private" });
+      await del(blob.url || blob.pathname);
       throw error;
     }
     sendJson(response, 201, { photo: { id: photo.id, name: photo.name, mimeType: photo.mimeType, createdAt: photo.createdAt } });
@@ -582,14 +596,15 @@ async function handleApi(request, response, sql) {
   if (photoMatch && method === "GET") {
     const photo = data.photos.find(item => item.id === photoMatch[1]);
     if (!photo) throw new ApiError(404, "Photo not found.");
-    if (!photo.pathname) throw new ApiError(404, "Photo file not found.");
-    const blob = await get(photo.pathname, { access: "private" });
-    if (!blob || blob.statusCode !== 200) throw new ApiError(404, "Photo file not found.");
+    if (!photo.url && !photo.pathname) throw new ApiError(404, "Photo file not found.");
+    const blobUrl = photo.url || `https://${process.env.BLOB_STORE_ID}.public.blob.vercel-storage.com/${photo.pathname}`;
+    const upstream = await fetch(blobUrl);
+    if (!upstream.ok || !upstream.body) throw new ApiError(404, "Photo file not found.");
     response.statusCode = 200;
-    response.setHeader("Content-Type", blob.blob.contentType || "image/jpeg");
+    response.setHeader("Content-Type", upstream.headers.get("content-type") || photo.mimeType || "image/jpeg");
     response.setHeader("Cache-Control", "private, no-store");
     response.setHeader("X-Content-Type-Options", "nosniff");
-    Readable.fromWeb(blob.stream).pipe(response);
+    Readable.fromWeb(upstream.body).pipe(response);
     return;
   }
 
@@ -600,7 +615,7 @@ export default async function handler(request, response) {
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("X-Frame-Options", "DENY");
   response.setHeader("Referrer-Policy", "same-origin");
-  response.setHeader("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
+  response.setHeader("Content-Security-Policy", "default-src 'self'; img-src 'self' data: blob: https://*.public.blob.vercel-storage.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
   if (request.method === "OPTIONS") {
     response.statusCode = 204;
     response.end();
