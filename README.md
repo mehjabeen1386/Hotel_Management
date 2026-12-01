@@ -24,8 +24,6 @@ MehStay is a hotel management dashboard for independent hotel teams. It helps ma
 
 To select another port, use `.\server.ps1 -Port 8766`. Stop the local server with Ctrl+C.
 
-Hotel data is persisted under `data\veyra-data.json`; private hotel photos are stored separately under `data\photos\<account-id>`. The data folder is excluded from Git. Passwords are stored as salted PBKDF2-HMAC-SHA256 hashes, never as plain text. A random, HttpOnly, SameSite session cookie identifies each signed-in account; the server selects and checks ownership of records for every API request. The Windows PowerShell server binds to `127.0.0.1` and uses HTTP cookies; that local setup is not intended to be exposed directly to the public internet.
-
 ## Included pages and workflows
 
 - Dashboard with occupancy, room, arrivals, and revenue summaries, plus a private gallery for up to six hotel photos.
